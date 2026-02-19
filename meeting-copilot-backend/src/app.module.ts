@@ -23,6 +23,8 @@ import { AuthModule } from './modules/auth/auth.module';
 import { ConversationModule } from './modules/conversation/conversation.module';
 import { SubscriptionModule } from './modules/subscription/subscription.module';
 import { DownloadsModule } from './modules/downloads/downloads.module';
+import { AppController } from './app.controller';
+import { AppService } from './app.service';
 
 @Module({
   imports: [
@@ -66,7 +68,7 @@ import { DownloadsModule } from './modules/downloads/downloads.module';
     SubscriptionModule,
     DownloadsModule,
   ],
-  controllers: [],
-  providers: [],
+  controllers: [AppController],
+  providers: [AppService],
 })
 export class AppModule {}
