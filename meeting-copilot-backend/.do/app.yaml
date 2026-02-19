@@ -1,14 +1,14 @@
-# Digital Ocean App Platform deployment spec
-# Deploy with: doctl apps create --spec .do/app.yaml
-# Or use the Digital Ocean dashboard to import this spec
-
 name: meeting-copilot-backend
 region: blr
 
 services:
   - name: api
-    dockerfile_path: Dockerfile
-    source_dir: /
+    github:
+      repo: isararsiddique/interview
+      branch: main
+      deploy_on_push: true
+    dockerfile_path: meeting-copilot-backend/Dockerfile
+    source_dir: meeting-copilot-backend
     http_port: 3001
     instance_count: 1
     instance_size_slug: apps-s-1vcpu-0.5gb
@@ -24,22 +24,22 @@ services:
         value: "mongodb+srv://doadmin:CHANGE_ME@db-mongodb-blr1-55161-fdc4e02b.mongo.ondigitalocean.com/meeting-copilot?tls=true&authSource=admin&replicaSet=db-mongodb-blr1-55161"
         type: SECRET
       - key: JWT_SECRET
+        value: "CHANGE_ME"
         type: SECRET
-        value: CHANGE_ME_GENERATE_WITH_openssl_rand_hex_32
       - key: JWT_REFRESH_SECRET
+        value: "CHANGE_ME"
         type: SECRET
-        value: CHANGE_ME_GENERATE_WITH_openssl_rand_hex_32
       - key: JWT_EXPIRES_IN
         value: "7d"
       - key: JWT_REFRESH_EXPIRES_IN
         value: "30d"
       - key: SESSION_SECRET
+        value: "CHANGE_ME"
         type: SECRET
-        value: CHANGE_ME_GENERATE_WITH_openssl_rand_hex_32
       - key: FRONTEND_URL
         value: "https://your-frontend-domain.com"
       - key: CORS_ORIGIN
-        value: "https://your-frontend-domain.com"
+        value: "*"
       - key: DODO_PAYMENTS_API_KEY
         type: SECRET
         value: "CHANGE_ME"
