@@ -1,0 +1,55 @@
+# Digital Ocean App Platform deployment spec
+# Deploy with: doctl apps create --spec .do/app.yaml
+# Or use the Digital Ocean dashboard to import this spec
+
+name: meeting-copilot-backend
+region: blr
+
+services:
+  - name: api
+    dockerfile_path: Dockerfile
+    source_dir: /
+    http_port: 3001
+    instance_count: 1
+    instance_size_slug: apps-s-1vcpu-0.5gb
+    routes:
+      - path: /
+
+    envs:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "3001"
+      - key: MONGODB_URI
+        value: "mongodb+srv://doadmin:CHANGE_ME@db-mongodb-blr1-55161-fdc4e02b.mongo.ondigitalocean.com/meeting-copilot?tls=true&authSource=admin&replicaSet=db-mongodb-blr1-55161"
+        type: SECRET
+      - key: JWT_SECRET
+        type: SECRET
+        value: CHANGE_ME_GENERATE_WITH_openssl_rand_hex_32
+      - key: JWT_REFRESH_SECRET
+        type: SECRET
+        value: CHANGE_ME_GENERATE_WITH_openssl_rand_hex_32
+      - key: JWT_EXPIRES_IN
+        value: "7d"
+      - key: JWT_REFRESH_EXPIRES_IN
+        value: "30d"
+      - key: SESSION_SECRET
+        type: SECRET
+        value: CHANGE_ME_GENERATE_WITH_openssl_rand_hex_32
+      - key: FRONTEND_URL
+        value: "https://your-frontend-domain.com"
+      - key: CORS_ORIGIN
+        value: "https://your-frontend-domain.com"
+      - key: DODO_PAYMENTS_API_KEY
+        type: SECRET
+        value: "CHANGE_ME"
+      - key: DODO_PAYMENTS_WEBHOOK_KEY
+        type: SECRET
+        value: ""
+      - key: DODO_RETURN_URL
+        value: "https://your-frontend-domain.com/dashboard?success=true"
+      - key: DODO_CANCEL_URL
+        value: "https://your-frontend-domain.com/dashboard?canceled=true"
+      - key: GEMINI_API_KEY
+        type: SECRET
+        value: "CHANGE_ME"

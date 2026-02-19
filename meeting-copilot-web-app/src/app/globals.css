@@ -1,0 +1,245 @@
+@import "tailwindcss";
+
+/* Mobile-first responsive design tokens */
+:root {
+  /* Light theme colors */
+  --background: #ffffff;
+  --foreground: #171717;
+  --primary: #3b82f6;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f5f9;
+  --secondary-foreground: #0f172a;
+  --accent: #f59e0b;
+  --accent-foreground: #ffffff;
+  --muted: #f8fafc;
+  --muted-foreground: #64748b;
+  --border: #e2e8f0;
+  --input: #ffffff;
+  --ring: #3b82f6;
+  
+  /* Success, warning, error colors */
+  --success: #10b981;
+  --warning: #f59e0b;
+  --error: #ef4444;
+  
+  /* Font families - updated to use CSS variables */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-pp-neue-montreal), ui-sans-serif, system-ui, sans-serif;
+  
+  /* Spacing and sizing */
+  --header-height: 4rem;
+  --footer-height: 3rem;
+  --sidebar-width: 16rem;
+  --container-max-width: 80rem;
+  
+  /* Border radius */
+  --radius: 0.5rem;
+  
+  /* Box shadows */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Dark theme colors */
+    --background: #0a0a0a;
+    --foreground: #ededed;
+    --primary: #3b82f6;
+    --primary-foreground: #ffffff;
+    --secondary: #1e293b;
+    --secondary-foreground: #f1f5f9;
+    --accent: #f59e0b;
+    --accent-foreground: #ffffff;
+    --muted: #1e293b;
+    --muted-foreground: #94a3b8;
+    --border: #eeeeee;
+    --input: #1e293b;
+    --ring: #3b82f6;
+    
+    /* Success, warning, error colors for dark mode */
+    --success: #10b981;
+    --warning: #f59e0b;
+    --error: #ef4444;
+  }
+}
+
+@theme {
+  /* Map CSS variables to Tailwind theme */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  
+  /* Font families */
+  --font-family-sans: var(--font-sans);
+  --font-family-mono: var(--font-mono);
+  --font-family-display: var(--font-display);
+  
+  /* Border radius */
+  --border-radius: var(--radius);
+  --border-radius-sm: calc(var(--radius) - 2px);
+  --border-radius-lg: calc(var(--radius) + 2px);
+  
+  /* Box shadows */
+  --box-shadow-sm: var(--shadow-sm);
+  --box-shadow: var(--shadow);
+  --box-shadow-lg: var(--shadow-lg);
+}
+
+/* Base styles */
+* {
+  border-color: var(--border);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-feature-settings: "rlig" 1, "calt" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Font utility classes */
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* PP Neue Montreal Font Faces */
+@font-face {
+  font-family: "PP Neue Montreal";
+  src: url("/fonts/ppneuemontreal-thin.otf") format("opentype");
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PP Neue Montreal";
+  src: url("/fonts/ppneuemontreal-book.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PP Neue Montreal";
+  src: url("/fonts/ppneuemontreal-italic.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PP Neue Montreal";
+  src: url("/fonts/ppneuemontreal-medium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PP Neue Montreal";
+  src: url("/fonts/ppneuemontreal-semibolditalic.otf") format("opentype");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PP Neue Montreal";
+  src: url("/fonts/ppneuemontreal-bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Ensure form elements have proper contrast */
+input, textarea, select {
+  color: #374151 !important;
+  background-color: #ffffff !important;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #9CA3AF !important;
+}
+
+/* Comprehensive Button text visibility fixes - Higher specificity */
+button[class*="bg-black"],
+button[class*="bg-gray-900"], 
+button[class*="bg-gray-800"] {
+  color: #ffffff !important;
+}
+
+button[class*="bg-white"],
+button[class*="bg-gray-100"],
+button[class*="bg-gray-200"] {
+  color: #000000 !important;
+}
+
+button[class*="bg-blue-600"],
+button[class*="bg-blue-500"],
+button[class*="bg-blue-700"] {
+  color: #ffffff !important;
+}
+
+button[class*="bg-green-600"],
+button[class*="bg-green-500"] {
+  color: #ffffff !important;
+}
+
+button[class*="bg-red-600"],
+button[class*="bg-red-500"] {
+  color: #ffffff !important;
+}
+
+/* Additional specific rules for common button patterns */
+.bg-blue-600 > *,
+.bg-blue-500 > *,
+.bg-blue-700 > * {
+  color: #ffffff !important;
+}
+
+.bg-black > *,
+.bg-gray-900 > *,
+.bg-gray-800 > * {
+  color: #ffffff !important;
+}
+
+.bg-white > *,
+.bg-gray-100 > *,
+.bg-gray-200 > * {
+  color: #000000 !important;
+}
+
+/* Ensure disabled buttons have proper text color */
+button:disabled {
+  color: #6B7280 !important;
+}
+
+button:disabled[class*="bg-gray"] {
+  color: #6B7280 !important;
+}

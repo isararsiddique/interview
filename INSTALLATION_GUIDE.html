@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meeting Copilot - Installation Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #5b7cf6;
+            --primary-dark: #4c6fef;
+            --primary-light: #7a94f9;
+            --secondary: #8b7cf6;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #2c3142;
+            --dark-light: #5a5f73;
+            --gray: #8b92a7;
+            --gray-light: #e5e7eb;
+            --gray-lighter: #f5f6f8;
+            --white: #ffffff;
+            --sidebar-width: 280px;
+            --header-height: 70px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: #f0f1f5;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            min-height: var(--header-height);
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 0 32px;
+            box-shadow: 0 15px 35px rgba(15, 23, 42, 0.08);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 3px;
+            background: linear-gradient(90deg, rgba(91, 124, 246, 0.3), rgba(139, 124, 246, 0.3), transparent);
+        }
+
+        .header-title {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex: 1;
+        }
+
+        .header-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-dot {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #6278ff, #9c8fff);
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9em;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.35);
+        }
+
+        .header-text h1 {
+            font-size: 1.45em;
+            font-weight: 700;
+            margin: 0;
+            color: var(--dark);
+        }
+
+        .header-subtitle {
+            margin: 2px 0 0;
+            color: var(--gray);
+            font-size: 0.9em;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-badge {
+            background: #eef1ff;
+            color: #4f5bd5;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.75em;
+            font-weight: 600;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            color: var(--dark);
+        }
+
+        .hamburger svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            top: var(--header-height);
+            left: 0;
+            width: var(--sidebar-width);
+            height: calc(100vh - var(--header-height));
+            background: #f5f6f8;
+            border-right: 1px solid rgba(148, 163, 184, 0.35);
+            overflow-y: auto;
+            padding: 30px 0;
+            box-shadow: 8px 0 30px rgba(15, 23, 42, 0.08);
+            z-index: 999;
+        }
+
+        .sidebar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 120px;
+            background: linear-gradient(180deg, rgba(91, 124, 246, 0.08) 0%, transparent 100%);
+            pointer-events: none;
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .sidebar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: var(--gray-light);
+            border-radius: 3px;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb:hover {
+            background: var(--gray);
+        }
+
+        .nav-section {
+            margin-bottom: 25px;
+        }
+
+        .nav-section-title {
+            font-size: 0.75em;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gray);
+            padding: 0 25px;
+            margin-bottom: 10px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 14px 25px;
+            color: var(--dark-light);
+            text-decoration: none;
+            transition: all 0.25s ease;
+            font-weight: 500;
+            gap: 14px;
+            position: relative;
+            border-radius: 12px;
+            margin: 4px 16px;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 12px;
+            opacity: 0;
+            background: radial-gradient(circle at top right, rgba(91, 124, 246, 0.15), transparent 60%);
+            transition: opacity 0.25s ease;
+        }
+
+        .nav-link:hover::after {
+            opacity: 1;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+            transform: translateX(4px);
+        }
+
+        .nav-link.active {
+            background: #fff;
+            color: var(--primary);
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+        }
+
+        .nav-link.active::after {
+            opacity: 0;
+        }
+
+        .nav-icon {
+            width: 28px;
+            height: 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: var(--primary);
+            background: rgba(91, 124, 246, 0.12);
+            border-radius: 10px;
+            font-size: 0.85em;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            margin-top: var(--header-height);
+            padding: 40px;
+            max-width: 1200px;
+        }
+
+        .content-section {
+            background: var(--white);
+            padding: 40px;
+            margin-bottom: 30px;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+            border: 1px solid var(--gray-light);
+            scroll-margin-top: calc(var(--header-height) + 20px);
+        }
+
+        h2 {
+            color: var(--dark);
+            font-size: 2em;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--gray-light);
+            font-weight: 700;
+        }
+
+        h3 {
+            color: var(--dark-light);
+            font-size: 1.5em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        h4 {
+            color: var(--dark);
+            font-size: 1.2em;
+            margin-top: 25px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: var(--dark-light);
+            line-height: 1.8;
+        }
+
+        /* Alert Boxes */
+        .alert {
+            padding: 24px;
+            margin: 25px 0;
+            border-radius: 16px;
+            border: 1px solid var(--gray-light);
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+            box-shadow: 0 15px 45px rgba(15, 23, 42, 0.08);
+            background: var(--white);
+        }
+
+        .alert-info {
+            border-left: none;
+            color: var(--dark-light);
+        }
+
+        .alert-warning {
+            border-left: none;
+            color: var(--dark-light);
+        }
+
+        .alert-success {
+            border-left: none;
+            color: var(--dark-light);
+        }
+
+        .alert-danger {
+            border-left: none;
+            color: var(--dark-light);
+        }
+
+        /* Code Blocks */
+        code {
+            background: #f3f4f6;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            color: #db2777;
+            font-weight: 500;
+        }
+
+        pre {
+            background: #2d3142;
+            color: #f8f9fa;
+            padding: 50px 25px 25px 25px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.6;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e5e7eb;
+            position: relative;
+        }
+
+        pre::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 35px;
+            background: #252836;
+            border-radius: 8px 8px 0 0;
+            border-bottom: 1px solid #3d4155;
+            z-index: 1;
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+            color: inherit;
+            font-weight: normal;
+        }
+
+        /* Copy Button */
+        .copy-button {
+            position: absolute;
+            top: 6px;
+            right: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.5);
+            border: none;
+            padding: 5px;
+            border-radius: 4px;
+            font-size: 0;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+        }
+
+        .copy-button:hover {
+            background: rgba(255, 255, 255, 0.12);
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .copy-button.copied {
+            background: var(--success);
+            color: white;
+        }
+
+        .copy-button svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        th, td {
+            padding: 15px 20px;
+            text-align: left;
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        th {
+            background: #f9fafb;
+            color: var(--dark);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85em;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid var(--gray-light);
+        }
+
+        tr:hover {
+            background: var(--gray-lighter);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Lists */
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+            color: var(--dark-light);
+            line-height: 1.8;
+        }
+
+        li::marker {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Steps */
+        .step {
+            background: #fafbfc;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 16px;
+            border: 1px solid var(--gray-light);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 45px rgba(15, 23, 42, 0.08);
+        }
+
+        .step h3 {
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary);
+            color: var(--white);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 1.1em;
+            box-shadow: 0 2px 8px rgba(91, 124, 246, 0.25);
+        }
+
+        /* Links */
+        a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--primary-dark);
+            text-decoration: underline;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .badge-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .badge-success {
+            background: var(--success);
+            color: var(--white);
+        }
+
+        .badge-warning {
+            background: var(--warning);
+            color: var(--white);
+        }
+
+        /* Intro Banner */
+        .intro-banner {
+            background: linear-gradient(135deg, #f5f6f8 0%, #e8eaf0 100%);
+            color: var(--dark);
+            padding: 40px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border: 1px solid var(--gray-light);
+        }
+
+        .intro-banner h2 {
+            color: var(--dark);
+            border: none;
+            margin-bottom: 10px;
+            padding-bottom: 0;
+        }
+
+        .intro-banner p {
+            color: var(--dark-light);
+            margin-bottom: 20px;
+        }
+
+        .tech-stack {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .tech-item {
+            background: var(--white);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 500;
+            border: 1px solid var(--gray-light);
+            color: var(--dark);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--gray);
+            font-size: 0.9em;
+            background: var(--white);
+            margin-top: 40px;
+            border-radius: 12px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+                box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .header {
+                padding: 0 18px;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .sidebar-overlay {
+                display: none;
+                position: fixed;
+                top: var(--header-height);
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0, 0, 0, 0.5);
+                z-index: 998;
+            }
+
+            .sidebar-overlay.active {
+                display: block;
+            }
+
+            .header-text h1 {
+                font-size: 1.35em;
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .header {
+                padding: 12px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .header-text h1 {
+                font-size: 1.05em;
+                line-height: 1.2;
+            }
+
+            .header-badge {
+                font-size: 0.55em;
+            }
+
+            .header-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+
+        @media print {
+            .sidebar {
+                display: none;
+            }
+
+            .main-content {
+                margin-left: 0;
+                margin-top: 0;
+            }
+
+            .header {
+                position: relative;
+            }
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Selection */
+        ::selection {
+            background: var(--primary);
+            color: var(--white);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-title">
+            <span class="logo-dot">MC</span>
+            <div class="header-text">
+                <h1>Meeting Copilot Installation Guide</h1>
+                <p class="header-subtitle">Official setup handbook</p>
+            </div>
+        </div>
+        <div class="header-actions">
+            <span class="header-badge">v1.0.0</span>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="nav-section">
+            <div class="nav-section-title">Getting Started</div>
+            <a href="#overview" class="nav-link">
+                <span class="nav-icon">1</span>
+                <span>Overview</span>
+            </a>
+            <a href="#prerequisites" class="nav-link">
+                <span class="nav-icon">2</span>
+                <span>Prerequisites</span>
+            </a>
+            <a href="#project-structure" class="nav-link">
+                <span class="nav-icon">3</span>
+                <span>Project Structure</span>
+            </a>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-section-title">Setup Instructions</div>
+            <a href="#backend-setup" class="nav-link">
+                <span class="nav-icon">4</span>
+                <span>Backend Setup</span>
+            </a>
+            <a href="#webapp-setup" class="nav-link">
+                <span class="nav-icon">5</span>
+                <span>Web App Setup</span>
+            </a>
+            <a href="#desktop-setup" class="nav-link">
+                <span class="nav-icon">6</span>
+                <span>Desktop App Setup</span>
+            </a>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-section-title">Running & Testing</div>
+            <a href="#running" class="nav-link">
+                <span class="nav-icon">7</span>
+                <span>Running Applications</span>
+            </a>
+            <a href="#verification" class="nav-link">
+                <span class="nav-icon">8</span>
+                <span>Verification & Testing</span>
+            </a>
+            <a href="#building" class="nav-link">
+                <span class="nav-icon">9</span>
+                <span>Building Executables</span>
+            </a>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-section-title">Support</div>
+            <a href="#troubleshooting" class="nav-link">
+                <span class="nav-icon">10</span>
+                <span>Troubleshooting</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Introduction Banner -->
+        <div class="intro-banner">
+            <h2>Welcome to Meeting Copilot</h2>
+            <p>A comprehensive AI-powered meeting assistant with real-time transcription, intelligent responses, and seamless integration across web and desktop platforms.</p>
+            <div class="tech-stack">
+                <span class="tech-item">NestJS Backend</span>
+                <span class="tech-item">Next.js Web App</span>
+                <span class="tech-item">Tauri Desktop</span>
+                <span class="tech-item">MongoDB</span>
+                <span class="tech-item">AI LLMs</span>
+            </div>
+        </div>
+
+        <!-- Overview Section -->
+        <section id="overview" class="content-section">
+            <h2>1. Overview</h2>
+            <p>Meeting Copilot is a full-stack application consisting of three main components that work together to provide a seamless experience:</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Component</th>
+                        <th>Technology</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Backend API</strong></td>
+                        <td>NestJS + MongoDB</td>
+                        <td>REST API, authentication, data management</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Web Application</strong></td>
+                        <td>Next.js + React</td>
+                        <td>Web dashboard, user management, analytics</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Desktop Application</strong></td>
+                        <td>Tauri + React</td>
+                        <td>Native desktop app for real-time meeting assistance</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Prerequisites Section -->
+        <section id="prerequisites" class="content-section">
+            <h2>2. Prerequisites</h2>
+            
+            <h3>Required Software</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Software</th>
+                        <th>Minimum Version</th>
+                        <th>Installation Link</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Node.js</td>
+                        <td>18.0.0+</td>
+                        <td><a href="https://nodejs.org/" target="_blank">nodejs.org</a></td>
+                    </tr>
+                    <tr>
+                        <td>npm</td>
+                        <td>9.0.0+</td>
+                        <td>Included with Node.js</td>
+                    </tr>
+                    <tr>
+                        <td>MongoDB</td>
+                        <td>5.0+</td>
+                        <td><a href="https://www.mongodb.com/try/download/community" target="_blank">MongoDB Community</a></td>
+                    </tr>
+                    <tr>
+                        <td>Rust</td>
+                        <td>Latest stable</td>
+                        <td><a href="https://rustup.rs/" target="_blank">rustup.rs</a></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Platform-Specific Requirements</h3>
+
+            <h4>macOS</h4>
+            <pre><code># Install Xcode Command Line Tools
+xcode-select --install</code></pre>
+
+            <h4>Windows</h4>
+            <ul>
+                <li>Visual Studio 2022 with C++ Build Tools</li>
+                <li>WebView2 Runtime (usually pre-installed on Windows 10/11)</li>
+            </ul>
+
+            <h4>Linux (Ubuntu/Debian)</h4>
+            <pre><code>sudo apt update
+sudo apt install libwebkit2gtk-4.0-dev build-essential curl wget \
+  file libssl-dev libgtk-3-dev libayatana-appindicator3-dev \
+  librsvg2-dev</code></pre>
+
+            <h3>Required API Keys</h3>
+            <div class="alert alert-info">
+                You will need to sign up for the following services to get API keys:
+                <ul style="margin-top: 10px; margin-bottom: 0;">
+                    <li><strong>Stripe</strong> - Payment processing (<a href="https://stripe.com">stripe.com</a>)</li>
+                    <li><strong>OpenAI</strong> - AI features (<a href="https://platform.openai.com">platform.openai.com</a>)</li>
+                    <li><strong>Google Gemini</strong> - AI features (<a href="https://ai.google.dev">ai.google.dev</a>)</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Project Structure -->
+        <section id="project-structure" class="content-section">
+            <h2>3. Project Structure</h2>
+            <pre><code>meetingcopilot/
+├── meetingcopilot-backend/          # NestJS Backend API
+│   ├── src/
+│   │   ├── modules/         # Feature modules
+│   │   ├── database/        # Database schemas
+│   │   └── config/          # Configuration files
+│   ├── package.json
+│   └── .env                 # Backend environment variables
+│
+├── meetingcopilot-web-app/          # Next.js Web Application
+│   ├── src/
+│   │   ├── app/             # Next.js app router
+│   │   ├── components/      # React components
+│   │   └── lib/             # Utilities
+│   ├── package.json
+│   └── .env.local           # Web app environment variables
+│
+├── builds/                          # Consolidated release artifacts
+│   ├── meeting-copilot-0.1.8-mac-arm64.dmg
+│   ├── meeting-copilot-0.1.8-windows.exe
+│   └── ...                   # Additional platform builds
+│
+└── meetingcopilot-desktop-app/      # Tauri Desktop Application
+    ├── src/                 # Desktop App Source (React)
+    │   ├── pages/
+    │   ├── components/
+    │   └── hooks/
+    ├── src-tauri/           # Tauri Backend (Rust)
+    │   ├── src/
+    │   ├── Cargo.toml
+    │   └── .env             # Desktop app environment variables
+    ├── package.json         # Desktop app dependencies
+    ├── vite.config.ts
+    ├── tsconfig.json
+    └── public/              # Static assets</code></pre>
+        </section>
+
+        <!-- Backend Setup -->
+        <section id="backend-setup" class="content-section">
+            <h2>4. Backend Setup</h2>
+
+            <div class="step">
+                <h3><span class="step-number">1</span>Navigate to Backend Directory</h3>
+                <pre><code>cd /path/to/meetingcopilot/meetingcopilot-backend</code></pre>
+            </div>
+
+            <div class="step">
+                <h3><span class="step-number">2</span>Install Dependencies</h3>
+                <pre><code>npm install</code></pre>
+            </div>
+
+            <div class="step">
+                <h3><span class="step-number">3</span>Create Environment File</h3>
+                <p>Create a file named <code>.env</code> in the <code>meetingcopilot-backend</code> directory:</p>
+                
+                <pre><code># Server Configuration
+PORT=3001
+NODE_ENV=development
+
+# Database (Required)
+MONGODB_URI=mongodb://localhost:27017/meeting-copilot
+
+# JWT Authentication (Required)
+JWT_SECRET=your_super_secret_jwt_key_here_change_in_production
+JWT_REFRESH_SECRET=your_super_secret_refresh_key_here_change_in_production
+JWT_EXPIRES_IN=7d
+JWT_REFRESH_EXPIRES_IN=30d
+
+# Session (Required)
+SESSION_SECRET=your_session_secret_here_change_in_production
+
+# Frontend URLs
+FRONTEND_URL=http://localhost:3002
+CORS_ORIGIN=http://localhost:3000,http://localhost:3002
+
+# Stripe (Required if using payments)
+STRIPE_SECRET_KEY=sk_test_...
+STRIPE_PUBLISHABLE_KEY=pk_test_...
+STRIPE_WEBHOOK_SECRET=whsec_...
+STRIPE_PRO_PRODUCT_ID=prod_pro
+STRIPE_ENTERPRISE_PRODUCT_ID=prod_enterprise
+STRIPE_SUCCESS_URL=http://localhost:3002/dashboard?success=true
+STRIPE_CANCEL_URL=http://localhost:3002/dashboard?canceled=true</code></pre>
+            </div>
+
+            <div class="alert alert-warning">
+                <div>
+                    <strong>Security Important:</strong>
+                    <ul style="margin-top: 10px; margin-bottom: 0;">
+                        <li>Replace all placeholder values with your actual credentials</li>
+                        <li>Never commit the .env file to version control</li>
+                        <li>Generate a strong JWT_SECRET: <code>openssl rand -base64 32</code></li>
+                        <li>For production, use strong passwords and enable SSL</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="step">
+                <h3><span class="step-number">4</span>Setup MongoDB</h3>
+                
+                <h4>Option A: Local MongoDB</h4>
+                <pre><code># macOS (Homebrew)
+brew services start mongodb-community
+
+# Linux (systemd)
+sudo systemctl start mongod
+
+# Windows
+net start MongoDB</code></pre>
+
+                <h4>Option B: MongoDB Atlas (Cloud)</h4>
+                <ol>
+                    <li>Create account at <a href="https://www.mongodb.com/cloud/atlas" target="_blank">MongoDB Atlas</a></li>
+                    <li>Create a new cluster (free tier available)</li>
+                    <li>Create database user with read/write permissions</li>
+                    <li>Whitelist your IP address or use 0.0.0.0/0 for development</li>
+                    <li>Get connection string and update MONGODB_URI in .env</li>
+                </ol>
+            </div>
+
+            <div class="step">
+                <h3><span class="step-number">5</span>Verify Backend Setup</h3>
+                <pre><code>npm run start:dev</code></pre>
+                <div class="alert alert-success">
+                    <div>
+                        <strong>Success Output:</strong>
+                        <pre style="margin-top: 10px;"><code>[Nest] Starting Nest application...
+[Nest] Database connected successfully
+[Nest] Application listening on http://localhost:3001</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Web App Setup -->
+        <section id="webapp-setup" class="content-section">
+            <h2>5. Web App Setup</h2>
+
+            <div class="step">
+                <h3><span class="step-number">1</span>Navigate to Web App</h3>
+                <pre><code>cd /path/to/meetingcopilot/meetingcopilot-web-app</code></pre>
+            </div>
+
+            <div class="step">
+                <h3><span class="step-number">2</span>Install Dependencies</h3>
+                <pre><code>npm install</code></pre>
+            </div>
+
+            <div class="step">
+                <h3><span class="step-number">3</span>Create Environment File</h3>
+                <p>Create <code>.env.local</code> in the <code>meetingcopilot-web-app</code> directory:</p>
+                
+                <pre><code># Backend API URL (Required)
+NEXT_PUBLIC_API_URL=http://localhost:3001
+
+# App URL (Required)
+NEXT_PUBLIC_APP_URL=http://localhost:3002
+NEXTAUTH_URL=http://localhost:3002
+
+# NextAuth Secret (Required)
+NEXTAUTH_SECRET=your_nextauth_secret_here
+
+# Stripe Publishable Key (Required if using payments)
+NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_...</code></pre>
+            </div>
+
+            <div class="alert alert-danger">
+                <div>
+                    <strong>Critical Security Warning:</strong>
+                    <ul style="margin-top: 10px; margin-bottom: 0;">
+                        <li>Only use <code>NEXT_PUBLIC_</code> prefix for values safe to expose to browsers</li>
+                        <li>Never put secret keys (like STRIPE_SECRET_KEY) in .env.local</li>
+                        <li>Secret keys belong only in the backend .env file</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="step">
+                <h3><span class="step-number">4</span>Verify Web App Setup</h3>
+                <pre><code>npm run dev</code></pre>
+                <p>Open browser: <a href="http://localhost:3002" target="_blank">http://localhost:3002</a></p>
+            </div>
+        </section>
+
+        <!-- Desktop App Setup -->
+        <section id="desktop-setup" class="content-section">
+            <h2>6. Desktop App Setup</h2>
+
+            <div class="step">
+                <h3><span class="step-number">1</span>Navigate to Desktop App Directory</h3>
+                <pre><code>cd /path/to/meetingcopilot/meetingcopilot-desktop-app</code></pre>
+            </div>
+
+            <div class="step">
+                <h3><span class="step-number">2</span>Install Dependencies</h3>
+                <pre><code>npm install --force</code></pre>
+                <div class="alert alert-info">
+                    <div>The <code>--force</code> flag is required due to peer dependency conflicts in Tauri projects. This is normal and expected.</div>
+                </div>
+            </div>
+
+            <div class="step">
+                <h3><span class="step-number">3</span>Install Rust</h3>
+                <pre><code># Install Rust using rustup
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+
+# Verify installation
+rustc --version
+cargo --version</code></pre>
+            </div>
+
+            <div class="step">
+                <h3><span class="step-number">4</span>Create Desktop App Environment Files</h3>
+                <p>Create <code>.env</code> in <code>meetingcopilot-desktop-app</code> directory (for Vite frontend):</p>
+                <pre><code># Backend API URL (Required)
+VITE_API_BASE_URL=http://localhost:3001
+
+# Web App URL (Required for billing/upgrade redirects)
+VITE_WEB_URL=http://localhost:3002</code></pre>
+                
+                <p style="margin-top: 20px;">Create <code>.env</code> in <code>meetingcopilot-desktop-app/src-tauri</code> directory (for Rust backend):</p>
+                <pre><code># Backend API URL (Required)
+# This is used by the Rust backend for API calls
+APP_ENDPOINT=http://localhost:3001
+
+# Web App URL (Required)
+# This is used for opening login page and redirects
+WEB_URL=http://localhost:3002
+
+# API Access Key (Optional)
+# Only needed if your backend requires an API access key
+# API_ACCESS_KEY=your_api_access_key_here</code></pre>
+            </div>
+
+            <div class="step">
+                <h3><span class="step-number">5</span>Verify Desktop Setup</h3>
+                <pre><code>npm run tauri dev</code></pre>
+                <p>Desktop app window should open automatically.</p>
+            </div>
+        </section>
+
+        <!-- Running Applications -->
+        <section id="running" class="content-section">
+            <h2>7. Running Applications</h2>
+
+            <h3>Development Mode</h3>
+
+            <div class="step">
+                <h4>Terminal 1: Backend API</h4>
+                <pre><code>cd meetingcopilot-backend
+npm run start:dev</code></pre>
+                <p>Runs on: <a href="http://localhost:3001">http://localhost:3001</a></p>
+            </div>
+
+            <div class="step">
+                <h4>Terminal 2: Web Application</h4>
+                <pre><code>cd meetingcopilot-web-app
+npm run dev</code></pre>
+                <p>Runs on: <a href="http://localhost:3002">http://localhost:3002</a></p>
+            </div>
+
+            <div class="step">
+                <h4>Terminal 3: Desktop Application</h4>
+                <pre><code>cd meetingcopilot-desktop-app
+npm run tauri dev</code></pre>
+                <p>Opens as native application</p>
+            </div>
+
+            <h3>Production Mode</h3>
+
+            <div class="step">
+                <h4>Backend Production Build</h4>
+                <pre><code>cd meetingcopilot-backend
+npm run build
+npm run start:prod</code></pre>
+            </div>
+
+            <div class="step">
+                <h4>Web App Production Build</h4>
+                <pre><code>cd meetingcopilot-web-app
+npm run build
+npm run start</code></pre>
+            </div>
+
+            <div class="step">
+                <h4>Desktop App Production Build</h4>
+                <p>Build commands for different operating systems:</p>
+                
+                <h4 style="margin-top: 20px;">Build for Current Platform</h4>
+                <pre><code>cd meetingcopilot-desktop-app
+npm run tauri build</code></pre>
+                
+                <h4 style="margin-top: 20px;">Build for Specific Platform</h4>
+                <p><strong>macOS - Apple Silicon (M1/M2/M3/M4):</strong></p>
+                <pre><code>cd meeting-copilot-desktop-app
+npm run tauri build -- --target aarch64-apple-darwin
+
+# Output: src-tauri/target/aarch64-apple-darwin/release/bundle/dmg/MeetingCopilot_[version]_aarch64.dmg</code></pre>
+                
+                <p style="margin-top: 15px;"><strong>macOS - Intel:</strong></p>
+                <pre><code>cd meeting-copilot-desktop-app
+npm run tauri build -- --target x86_64-apple-darwin
+
+# Output: src-tauri/target/x86_64-apple-darwin/release/bundle/dmg/MeetingCopilot_[version]_x64.dmg</code></pre>
+                
+                <p><strong>Windows:</strong></p>
+                <pre><code>cd meetingcopilot-desktop-app
+npm run tauri build -- --target x86_64-pc-windows-msvc   # 64-bit Windows
+npm run tauri build -- --target i686-pc-windows-msvc     # 32-bit Windows</code></pre>
+                
+                <p><strong>Linux:</strong></p>
+                <pre><code>cd meetingcopilot-desktop-app
+npm run tauri build -- --target x86_64-unknown-linux-gnu # 64-bit Linux
+npm run tauri build -- --target i686-unknown-linux-gnu   # 32-bit Linux</code></pre>
+                
+                <div class="alert alert-info">
+                    <div>
+                        <strong>Build Output Locations:</strong>
+                        <ul style="margin-top: 10px; margin-bottom: 0;">
+                            <li><strong>macOS:</strong> <code>.app</code> in <code>src-tauri/target/[target]/release/bundle/macos/</code>, <code>.dmg</code> in <code>src-tauri/target/[target]/release/bundle/dmg/</code></li>
+                            <li><strong>Windows:</strong> <code>src-tauri/target/[target]/release/bundle/msi/MeetingCopilot_[version]_x64_en-US.msi</code> or <code>.exe</code></li>
+                            <li><strong>Linux:</strong> <code>src-tauri/target/[target]/release/bundle/appimage/MeetingCopilot_[version]_amd64.AppImage</code> or <code>.deb</code></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="alert alert-warning">
+                    <div>
+                        <strong>Cross-Platform Building:</strong>
+                        <ul style="margin-top: 10px; margin-bottom: 0;">
+                            <li><strong>macOS builds:</strong> Must build on macOS (Apple requirement)</li>
+                            <li><strong>Windows builds:</strong> Can build on Windows, WSL, or cross-compile from macOS/Linux (see below)</li>
+                            <li><strong>Linux builds:</strong> Can build on Linux or use Docker</li>
+                            <li><strong>Recommended:</strong> Use CI/CD (GitHub Actions) for automated cross-platform builds</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="alert alert-info" style="margin-top: 20px;">
+                    <div>
+                        <strong>Building Windows from macOS:</strong>
+                        <p style="margin-top: 10px; margin-bottom: 10px;">You have several options:</p>
+                        <ol style="margin-left: 20px; margin-top: 10px;">
+                            <li><strong>GitHub Actions (Recommended):</strong> Use the provided <code>.github/workflows/build-windows.yml</code> workflow for automated builds</li>
+                            <li><strong>Cross-compilation:</strong> Install Windows toolchain and build directly (complex, see instructions below)</li>
+                            <li><strong>Windows VM:</strong> Use Parallels, VMware, or VirtualBox with a Windows VM</li>
+                            <li><strong>Cloud Windows instance:</strong> Use AWS, Azure, or similar cloud services</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Verification -->
+        <section id="verification" class="content-section">
+            <h2>8. Verification & Testing</h2>
+
+            <h3>Backend Verification</h3>
+            <div class="step">
+                <h4>Test API Health</h4>
+                <pre><code>curl http://localhost:3001/health</code></pre>
+                <p>Expected response:</p>
+                <pre><code>{"status":"ok","timestamp":"2025-01-20T..."}</code></pre>
+            </div>
+
+            <h3>Web App Verification</h3>
+            <ol>
+                <li>Navigate to <a href="http://localhost:3002">http://localhost:3002</a></li>
+                <li>Verify landing page loads correctly</li>
+                <li>Test sign up flow</li>
+                <li>Check email verification</li>
+                <li>Test login functionality</li>
+            </ol>
+
+            <h3>Desktop App Verification</h3>
+            <ol>
+                <li>Desktop window opens successfully</li>
+                <li>Login screen displays properly</li>
+                <li>Click "Sign in with Meeting Copilot"</li>
+                <li>Browser opens to login page</li>
+                <li>After login, token passed to desktop app</li>
+            </ol>
+
+            <div class="alert alert-success">
+                <div>
+                    <strong>Success Checklist:</strong>
+                    <ul style="margin-top: 10px; margin-bottom: 0;">
+                        <li>All three apps start without errors</li>
+                        <li>Database connection confirmed</li>
+                        <li>API requests working</li>
+                        <li>Authentication flow complete</li>
+                        <li>No console errors</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Building Executables -->
+        <section id="building" class="content-section">
+            <h2>9. Building Executables</h2>
+            
+            <p>This section covers how to build production executables for all supported operating systems.</p>
+            
+            <h3>Prerequisites for Building</h3>
+            <div class="step">
+                <h4>1. Install Rust Targets</h4>
+                <p>Install the Rust target for the platform you want to build for:</p>
+                
+                <h4 style="margin-top: 15px;">macOS Targets</h4>
+                <pre><code># Apple Silicon (M1/M2/M3)
+rustup target add aarch64-apple-darwin
+
+# Intel Mac
+rustup target add x86_64-apple-darwin</code></pre>
+                
+                <h4 style="margin-top: 15px;">Windows Targets</h4>
+                <pre><code># 64-bit Windows
+rustup target add x86_64-pc-windows-msvc
+
+# 32-bit Windows (optional)
+rustup target add i686-pc-windows-msvc</code></pre>
+                
+                <h4 style="margin-top: 15px;">Linux Targets</h4>
+                <pre><code># 64-bit Linux
+rustup target add x86_64-unknown-linux-gnu
+
+# 32-bit Linux (optional)
+rustup target add i686-unknown-linux-gnu
+
+# ARM64 Linux (for Raspberry Pi, etc.)
+rustup target add aarch64-unknown-linux-gnu</code></pre>
+            </div>
+            
+            <h3>Building Desktop App</h3>
+            
+            <div class="step">
+                <h4>Navigate to Desktop App Directory</h4>
+                <pre><code>cd meetingcopilot-desktop-app</code></pre>
+            </div>
+            
+            <div class="step">
+                <h4>Build for Current Platform</h4>
+                <p>The simplest way to build is for your current operating system:</p>
+                <pre><code>npm run tauri build</code></pre>
+                <p>This will automatically detect your platform and build accordingly.</p>
+            </div>
+            
+            <div class="step">
+                <h4>Build for Specific Platform</h4>
+                <p>To build for a specific target, use the <code>--target</code> flag:</p>
+                
+                <h4 style="margin-top: 15px;">macOS Builds</h4>
+                <p><strong>For Apple Silicon (M1/M2/M3/M4):</strong></p>
+                <pre><code># Navigate to desktop app directory
+cd meeting-copilot-desktop-app
+
+# Build for Apple Silicon
+npm run tauri build -- --target aarch64-apple-darwin
+
+# Output location:
+# src-tauri/target/aarch64-apple-darwin/release/bundle/dmg/MeetingCopilot_[version]_aarch64.dmg</code></pre>
+                
+                <p style="margin-top: 20px;"><strong>For Intel Mac:</strong></p>
+                <pre><code># Navigate to desktop app directory
+cd meeting-copilot-desktop-app</code></pre>
+                
+                <h4 style="margin-top: 20px;">Windows Builds (from macOS - Cross-Compilation)</h4>
+                <div class="alert alert-warning" style="margin-top: 10px;">
+                    <strong>Note:</strong> Cross-compiling Windows from macOS is complex and may have issues with native dependencies. 
+                    <strong>Recommended:</strong> Use GitHub Actions or a Windows VM instead.
+                </div>
+                
+                <p><strong>Option 1: Using MSVC Toolchain (Recommended for cross-compilation)</strong></p>
+                <pre><code># Install Windows target
+rustup target add x86_64-pc-windows-msvc
+
+# Install MSVC toolchain (requires downloading Visual Studio Build Tools)
+# Download from: https://visualstudio.microsoft.com/downloads/
+# Install "Desktop development with C++" workload
+
+# Set environment variable (adjust path as needed)
+export CC_x86_64_pc_windows_msvc="/path/to/msvc/cl.exe"
+export CXX_x86_64_pc_windows_msvc="/path/to/msvc/cl.exe"
+
+# Build
+cd meeting-copilot-desktop-app
+pnpm tauri build --target x86_64-pc-windows-msvc</code></pre>
+                
+                <p style="margin-top: 20px;"><strong>Option 2: Using MinGW (Alternative)</strong></p>
+                <pre><code># Install Windows target with GNU toolchain
+rustup target add x86_64-pc-windows-gnu
+
+# Install MinGW-w64 via Homebrew
+brew install mingw-w64
+
+# Configure cargo to use MinGW
+mkdir -p ~/.cargo
+cat >> ~/.cargo/config.toml << EOF
+[target.x86_64-pc-windows-gnu]
+linker = "x86_64-w64-mingw32-gcc"
+EOF
+
+# Build
+cd meeting-copilot-desktop-app
+pnpm tauri build --target x86_64-pc-windows-gnu</code></pre>
+                
+                <p style="margin-top: 20px;"><strong>Option 3: Using GitHub Actions (Easiest - Recommended)</strong></p>
+                <pre><code># Push your code to GitHub
+git push origin main
+
+# Create a release tag to trigger the build
+git tag v0.1.8
+git push origin v0.1.8
+
+# Or manually trigger the workflow from GitHub Actions tab
+# The build will run on Windows and produce .msi/.exe files</code></pre>
+                
+                <p style="margin-top: 20px;"><strong>Output location for Windows builds:</strong></p>
+                <ul>
+                    <li><code>src-tauri/target/x86_64-pc-windows-msvc/release/bundle/msi/MeetingCopilot_[version]_x64_en-US.msi</code></li>
+                    <li><code>src-tauri/target/x86_64-pc-windows-msvc/release/MeetingCopilot.exe</code></li>
+                </ul>
+                
+                <h4 style="margin-top: 20px;">Windows Builds (Native on Windows)</h4>
+                <pre><code># Navigate to desktop app directory
+cd meeting-copilot-desktop-app
+
+# Build for Intel Mac
+npm run tauri build -- --target x86_64-apple-darwin
+
+# Output location:
+# src-tauri/target/x86_64-apple-darwin/release/bundle/dmg/MeetingCopilot_[version]_x64.dmg</code></pre>
+                
+                <p style="margin-top: 20px;"><strong>Universal Binary (both architectures):</strong></p>
+                <pre><code># Build universal binary (works on both Apple Silicon and Intel)
+npm run tauri build -- --target universal-apple-darwin
+
+# Note: Universal binaries are larger but work on all Macs</code></pre>
+                
+                <h4 style="margin-top: 15px;">Windows Builds</h4>
+                <pre><code># 64-bit Windows (recommended)
+npm run tauri build -- --target x86_64-pc-windows-msvc
+
+# 32-bit Windows
+npm run tauri build -- --target i686-pc-windows-msvc</code></pre>
+                
+                <h4 style="margin-top: 15px;">Linux Builds</h4>
+                <pre><code># 64-bit Linux (recommended)
+npm run tauri build -- --target x86_64-unknown-linux-gnu
+
+# 32-bit Linux
+npm run tauri build -- --target i686-unknown-linux-gnu
+
+# ARM64 Linux (for Raspberry Pi, etc.)
+npm run tauri build -- --target aarch64-unknown-linux-gnu</code></pre>
+            </div>
+            
+            <div class="step">
+                <h4>Build Output Locations</h4>
+                <p>After building, executables will be located in:</p>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Platform</th>
+                            <th>Output Path</th>
+                            <th>File Types</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>macOS</strong></td>
+                            <td><code>.app</code>: <code>src-tauri/target/[target]/release/bundle/macos/</code><br><code>.dmg</code>: <code>src-tauri/target/[target]/release/bundle/dmg/</code></td>
+                            <td>.app, .dmg</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Windows</strong></td>
+                            <td><code>src-tauri/target/[target]/release/bundle/msi/</code></td>
+                            <td>.msi, .exe</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Linux</strong></td>
+                            <td><code>src-tauri/target/[target]/release/bundle/appimage/</code></td>
+                            <td>.AppImage, .deb</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <p style="margin-top: 15px;"><strong>Example file names:</strong></p>
+                <ul>
+                    <li>macOS: <code>MeetingCopilot_0.1.8_aarch64.dmg</code> or <code>MeetingCopilot.app</code></li>
+                    <li>Windows: <code>MeetingCopilot_0.1.8_x64_en-US.msi</code> or <code>MeetingCopilot.exe</code></li>
+                    <li>Linux: <code>MeetingCopilot_0.1.8_amd64.AppImage</code> or <code>MeetingCopilot_0.1.8_amd64.deb</code></li>
+                </ul>
+            </div>
+            
+            <div class="step">
+                <h4>Moving Build Files to Backend for Distribution</h4>
+                <p>After building the desktop app, you need to move the executable files to the backend's <code>uploads/releases</code> directory so they can be downloaded by users through the backend API.</p>
+                
+                <div class="alert alert-info">
+                    <div>
+                        <strong>Important:</strong>
+                        <ul style="margin-top: 10px; margin-bottom: 0;">
+                            <li>Files must be named with the version number in the format: <code>meeting-copilot-{version}-{platform}.{ext}</code></li>
+                            <li>The backend expects files in: <code>meeting-copilot-backend/uploads/releases/</code></li>
+                            <li>Create the directory if it doesn't exist: <code>mkdir -p meeting-copilot-backend/uploads/releases</code></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <h5 style="margin-top: 20px;">Step 1: Get the Version Number</h5>
+                <p>Check the version in <code>meeting-copilot-desktop-app/src-tauri/tauri.conf.json</code> or <code>Cargo.toml</code>:</p>
+                <pre><code># Example: version "0.1.8"
+# The version should be in format: X.Y.Z (e.g., 1.0.0, 0.1.8, 2.3.1)</code></pre>
+                
+                <h5 style="margin-top: 20px;">Step 2: Move Files to Backend</h5>
+                <p>Copy or move the built files to the backend's releases directory with proper naming:</p>
+                
+                <h6 style="margin-top: 15px;">For macOS (Apple Silicon - M1/M2/M3):</h6>
+                <pre><code># Find the .dmg file in the dmg folder (not macos folder)
+cd meeting-copilot-desktop-app/src-tauri/target/aarch64-apple-darwin/release/bundle/dmg/
+
+# Copy to backend with versioned name (replace 0.1.8 with your version)
+cp MeetingCopilot_0.1.8_aarch64.dmg ../../../meeting-copilot-backend/uploads/releases/meeting-copilot-0.1.8-mac-arm64.dmg
+
+# Or from project root:
+cp meeting-copilot-desktop-app/src-tauri/target/aarch64-apple-darwin/release/bundle/dmg/*.dmg \
+   meeting-copilot-backend/uploads/releases/meeting-copilot-0.1.8-mac-arm64.dmg</code></pre>
+                
+                <h6 style="margin-top: 15px;">For macOS (Intel):</h6>
+                <pre><code># Find the .dmg file in the dmg folder (not macos folder)
+cd meeting-copilot-desktop-app/src-tauri/target/x86_64-apple-darwin/release/bundle/dmg/
+
+# Copy to backend with versioned name (replace 0.1.8 with your version)
+cp MeetingCopilot_0.1.8_x64.dmg ../../../meeting-copilot-backend/uploads/releases/meeting-copilot-0.1.8-mac-intel.dmg
+
+# Or from project root:
+cp meeting-copilot-desktop-app/src-tauri/target/x86_64-apple-darwin/release/bundle/dmg/*.dmg \
+   meeting-copilot-backend/uploads/releases/meeting-copilot-0.1.8-mac-intel.dmg</code></pre>
+                
+                <h6 style="margin-top: 15px;">For Windows:</h6>
+                <pre><code># Find the .exe or .msi file
+cd meeting-copilot-desktop-app/src-tauri/target/x86_64-pc-windows-msvc/release/bundle/msi/
+
+# Copy to backend with versioned name
+cp MeetingCopilot_0.1.8_x64_en-US.msi ../../../meeting-copilot-backend/uploads/releases/meeting-copilot-0.1.8-windows.exe
+
+# Or from project root (Windows):
+copy meeting-copilot-desktop-app\src-tauri\target\x86_64-pc-windows-msvc\release\bundle\msi\*.exe \
+     meeting-copilot-backend\uploads\releases\meeting-copilot-0.1.8-windows.exe</code></pre>
+                
+                <h6 style="margin-top: 15px;">For Linux:</h6>
+                <pre><code>cp meeting-copilot-desktop-app/src-tauri/target/x86_64-unknown-linux-gnu/release/bundle/appimage/*.AppImage \
+   meeting-copilot-backend/uploads/releases/meeting-copilot-0.1.8-linux.AppImage</code></pre>
+                
+                <h5 style="margin-top: 20px;">Step 3: Verify File Naming</h5>
+                <p>Ensure files follow the naming convention expected by the backend:</p>
+                <ul>
+                    <li><strong>macOS (Apple Silicon - M1/M2/M3):</strong> <code>meeting-copilot-{version}-mac-arm64.dmg</code></li>
+                    <li><strong>macOS (Intel):</strong> <code>meeting-copilot-{version}-mac-intel.dmg</code></li>
+                    <li><strong>Windows:</strong> <code>meeting-copilot-{version}-windows.exe</code></li>
+                    <li><strong>Linux:</strong> <code>meeting-copilot-{version}-linux.AppImage</code></li>
+                </ul>
+                
+                <div class="alert alert-info">
+                    <div>
+                        <strong>Important File Naming Rules:</strong>
+                        <ul style="margin-top: 10px; margin-bottom: 0;">
+                            <li>Version format: <code>X.Y.Z</code> (e.g., 0.1.8, 1.0.0, 2.3.1)</li>
+                            <li>Platform identifiers: <code>mac-arm64</code>, <code>mac-intel</code>, <code>windows</code>, <code>linux</code></li>
+                            <li>File extensions: <code>.dmg</code> for macOS, <code>.exe</code> for Windows, <code>.AppImage</code> for Linux</li>
+                            <li>The backend automatically detects the latest version from filenames</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="alert alert-warning">
+                    <div>
+                        <strong>Note:</strong>
+                        <ul style="margin-top: 10px; margin-bottom: 0;">
+                            <li>The backend will automatically detect the latest version based on the version number in the filename</li>
+                            <li>Version numbers should follow semantic versioning (e.g., 1.0.0, 1.0.1, 1.1.0)</li>
+                            <li>Make sure the <code>uploads/releases</code> directory exists before copying files</li>
+                            <li>The <code>uploads</code> folder is excluded from git and project zip files for security</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <h3>Cross-Platform Building</h3>
+            
+            <div class="alert alert-warning">
+                <div>
+                    <strong>Important Notes:</strong>
+                    <ul style="margin-top: 10px; margin-bottom: 0;">
+                        <li><strong>macOS builds:</strong> Must be built on macOS (Apple requirement for code signing)</li>
+                        <li><strong>Windows builds:</strong> Can be built on Windows or WSL (Windows Subsystem for Linux)</li>
+                        <li><strong>Linux builds:</strong> Can be built on Linux or using Docker containers</li>
+                        <li><strong>Code signing:</strong> Required for macOS and Windows distribution (optional for Linux)</li>
+                        <li><strong>CI/CD:</strong> Consider using GitHub Actions or similar for automated cross-platform builds</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="step">
+                <h4>Using Docker for Linux Builds (from macOS/Windows)</h4>
+                <pre><code># Create a Dockerfile for building
+docker run --rm -v "$(pwd)":/app -w /app \
+  rust:latest \
+  sh -c "rustup target add x86_64-unknown-linux-gnu && \
+         npm install && \
+         npm run tauri build -- --target x86_64-unknown-linux-gnu"</code></pre>
+            </div>
+            
+            <div class="step">
+                <h4>Build Optimization</h4>
+                <p>For smaller and faster builds, use release mode with optimizations:</p>
+                <pre><code># Clean previous builds
+cd meetingcopilot-desktop-app/src-tauri
+cargo clean
+
+# Build with optimizations
+cd ..
+npm run tauri build -- --release</code></pre>
+                
+                <div class="alert alert-info">
+                    <div>
+                        <strong>Build Time:</strong>
+                        <ul style="margin-top: 10px; margin-bottom: 0;">
+                            <li>First build: 10-30 minutes (compiling Rust dependencies)</li>
+                            <li>Subsequent builds: 2-5 minutes (incremental compilation)</li>
+                            <li>Use <code>cargo clean</code> if you encounter build issues</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <h3>Distribution</h3>
+            
+            <div class="step">
+                <h4>macOS Distribution</h4>
+                <p><strong>For Apple Silicon (M1/M2/M3/M4):</strong></p>
+                <ol>
+                    <li>Build the .dmg file: <code>npm run tauri build -- --target aarch64-apple-darwin</code></li>
+                    <li>Copy to backend: <code>cp src-tauri/target/aarch64-apple-darwin/release/bundle/dmg/*.dmg ../../meeting-copilot-backend/uploads/releases/meeting-copilot-{version}-mac-arm64.dmg</code></li>
+                    <li>Code sign the app (required for distribution outside App Store)</li>
+                    <li>Notarize with Apple (required for macOS Gatekeeper)</li>
+                </ol>
+                
+                <p style="margin-top: 15px;"><strong>For Intel Mac:</strong></p>
+                <ol>
+                    <li>Build the .dmg file: <code>npm run tauri build -- --target x86_64-apple-darwin</code></li>
+                    <li>Copy to backend: <code>cp src-tauri/target/x86_64-apple-darwin/release/bundle/dmg/*.dmg ../../meeting-copilot-backend/uploads/releases/meeting-copilot-{version}-mac-intel.dmg</code></li>
+                    <li>Code sign the app (required for distribution outside App Store)</li>
+                    <li>Notarize with Apple (required for macOS Gatekeeper)</li>
+                </ol>
+            </div>
+            
+            <div class="step">
+                <h4>Windows Distribution</h4>
+                <ol>
+                    <li>Build the .msi installer: <code>npm run tauri build -- --target x86_64-pc-windows-msvc</code></li>
+                    <li>Code sign the executable (recommended for user trust)</li>
+                    <li>Test the installer on a clean Windows machine</li>
+                    <li>Distribute the .msi or .exe file</li>
+                </ol>
+            </div>
+            
+            <div class="step">
+                <h4>Linux Distribution</h4>
+                <ol>
+                    <li>Build the AppImage or .deb: <code>npm run tauri build -- --target x86_64-unknown-linux-gnu</code></li>
+                    <li>Test on target Linux distribution</li>
+                    <li>Distribute the AppImage (universal) or .deb (Debian/Ubuntu)</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Troubleshooting -->
+        <section id="troubleshooting" class="content-section">
+            <h2>10. Troubleshooting</h2>
+
+            <h3>Common Issues</h3>
+
+            <div class="step">
+                <h4>MongoDB Connection Failed</h4>
+                <pre><code>Error: connect ECONNREFUSED 127.0.0.1:27017</code></pre>
+                <p><strong>Solutions:</strong></p>
+                <ul>
+                    <li>Verify MongoDB is running: <code>mongosh</code></li>
+                    <li>Check MONGODB_URI in .env file</li>
+                    <li>For Atlas, verify IP whitelist and credentials</li>
+                    <li>Check MongoDB service status</li>
+                </ul>
+            </div>
+
+            <div class="step">
+                <h4>Port Already in Use</h4>
+                <pre><code>Error: listen EADDRINUSE :::3001</code></pre>
+                <p><strong>Solutions:</strong></p>
+                <pre><code># macOS/Linux
+lsof -ti:3001 | xargs kill -9
+
+# Windows
+netstat -ano | findstr :3001
+taskkill /PID [PID] /F</code></pre>
+            </div>
+
+            <div class="step">
+                <h4>JWT Token Invalid</h4>
+                <pre><code>Error: Invalid token signature</code></pre>
+                <p><strong>Solutions:</strong></p>
+                <ul>
+                    <li>Ensure JWT_SECRET matches in backend .env</li>
+                    <li>Clear browser localStorage and cookies</li>
+                    <li>Generate new secret: <code>openssl rand -base64 32</code></li>
+                    <li>Restart backend server</li>
+                </ul>
+            </div>
+
+            <div class="step">
+                <h4>Tauri Build Fails</h4>
+                <pre><code>Error: failed to bundle project</code></pre>
+                <p><strong>Solutions:</strong></p>
+                <ul>
+                    <li>Install platform-specific dependencies</li>
+                    <li>Run <code>cargo clean</code> in src-tauri</li>
+                    <li>Update Rust: <code>rustup update</code></li>
+                    <li>Check Tauri prerequisites for your OS</li>
+                </ul>
+            </div>
+
+            <h3>Log Locations</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Application</th>
+                        <th>Log Location</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Backend</td>
+                        <td>Console output / meetingcopilot-backend/logs/</td>
+                    </tr>
+                    <tr>
+                        <td>Web App</td>
+                        <td>Browser DevTools Console (F12)</td>
+                    </tr>
+                    <tr>
+                        <td>Desktop macOS</td>
+                        <td>~/Library/Logs/MeetingCopilot/</td>
+                    </tr>
+                    <tr>
+                        <td>Desktop Windows</td>
+                        <td>%APPDATA%\MeetingCopilot\logs\</td>
+                    </tr>
+                    <tr>
+                        <td>Desktop Linux</td>
+                        <td>~/.local/share/MeetingCopilot/logs/</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Additional Resources</h3>
+            <ul>
+                <li><a href="https://docs.nestjs.com/" target="_blank">NestJS Documentation</a></li>
+                <li><a href="https://nextjs.org/docs" target="_blank">Next.js Documentation</a></li>
+                <li><a href="https://tauri.app/v1/guides/" target="_blank">Tauri Documentation</a></li>
+                <li><a href="https://www.mongodb.com/docs/" target="_blank">MongoDB Documentation</a></li>
+                <li><a href="https://stripe.com/docs" target="_blank">Stripe Documentation</a></li>
+            </ul>
+        </section>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Meeting Copilot Installation Guide</p>
+            <p>Copyright 2025 - All Rights Reserved</p>
+            <p style="margin-top: 10px;">For support, please contact <a href="mailto:hey@webbuddy.agency">hey@webbuddy.agency</a></p>
+        </div>
+    </main>
+
+    <script>
+        // Smooth scroll and active nav highlighting
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('.content-section');
+            const sidebar = document.querySelector('.sidebar');
+            const hamburger = document.getElementById('hamburger');
+            const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+            // Update active nav on scroll
+            function updateActiveNav() {
+                let currentSection = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 100;
+                    if (window.scrollY >= sectionTop) {
+                        currentSection = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + currentSection) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+
+            window.addEventListener('scroll', updateActiveNav);
+            updateActiveNav();
+
+            // Mobile menu toggle
+            function toggleSidebar() {
+                sidebar.classList.toggle('open');
+                sidebarOverlay.classList.toggle('active');
+            }
+
+            function closeSidebar() {
+                sidebar.classList.remove('open');
+                sidebarOverlay.classList.remove('active');
+            }
+
+            hamburger.addEventListener('click', toggleSidebar);
+            sidebarOverlay.addEventListener('click', closeSidebar);
+
+            // Smooth scroll on nav click
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    if (targetSection) {
+                        window.scrollTo({
+                            top: targetSection.offsetTop - 90,
+                            behavior: 'smooth'
+                        });
+                        // Close sidebar on mobile after clicking
+                        if (window.innerWidth <= 1024) {
+                            closeSidebar();
+                        }
+                    }
+                });
+            });
+
+            // Add copy buttons to all pre blocks
+            const preBlocks = document.querySelectorAll('pre');
+            preBlocks.forEach(pre => {
+                const copyButton = document.createElement('button');
+                copyButton.className = 'copy-button';
+                copyButton.title = 'Copy code';
+                copyButton.innerHTML = `
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                `;
+                pre.style.position = 'relative';
+                pre.appendChild(copyButton);
+
+                copyButton.addEventListener('click', async function() {
+                    const code = pre.querySelector('code');
+                    const text = code ? code.textContent : pre.textContent;
+                    
+                    try {
+                        await navigator.clipboard.writeText(text);
+                        copyButton.classList.add('copied');
+                        copyButton.title = 'Copied!';
+                        copyButton.innerHTML = `
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        `;
+                        
+                        setTimeout(() => {
+                            copyButton.classList.remove('copied');
+                            copyButton.title = 'Copy code';
+                            copyButton.innerHTML = `
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            `;
+                        }, 2000);
+                    } catch (err) {
+                        console.error('Failed to copy:', err);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
