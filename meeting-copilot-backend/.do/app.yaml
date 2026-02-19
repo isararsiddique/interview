@@ -21,7 +21,7 @@ services:
       - key: PORT
         value: "3001"
       - key: MONGODB_URI
-        value: "mongodb+srv://doadmin:CHANGE_ME@db-mongodb-blr1-55161-fdc4e02b.mongo.ondigitalocean.com/meeting-copilot?tls=true&authSource=admin&replicaSet=db-mongodb-blr1-55161"
+        value: "CHANGE_ME"
         type: SECRET
       - key: JWT_SECRET
         value: "CHANGE_ME"
